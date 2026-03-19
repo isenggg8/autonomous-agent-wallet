@@ -1,10 +1,12 @@
 // Agent Configuration
 // This is where you define wallet seeds, chains, constraints, and strategies
+import dotenv from 'dotenv';
+dotenv.config();
 
 export const agentConfig = {
   // Wallet private key (EVM)
-  // Format: 32-byte hex string (without 0x prefix for security in logs)
-  evmPrivateKey: '0x117889e996f45103424d38a5216112ee8565e647ab8edeb71538fd3235d82e24',
+  // Format: 32-byte hex string - LOAD FROM .env, NEVER hardcode!
+  evmPrivateKey: process.env.EVM_PRIVATE_KEY || '0x0000000000000000000000000000000000000000000000000000000000000000',
 
   // Supported chains
   chains: {
@@ -12,14 +14,14 @@ export const agentConfig = {
       enabled: true,
       networks: ['sepolia', 'polygon-mumbai'], // testnet
       rpcUrls: {
-        'sepolia': 'https://rpc.sepolia.org',
+        'sepolia': process.env.EVM_RPC || 'https://rpc.sepolia.org',
         'polygon-mumbai': 'https://rpc-mumbai.maticvigil.com'
       }
     },
     solana: {
       enabled: true,
       network: 'devnet', // testnet
-      rpcUrl: 'https://api.devnet.solana.com'
+      rpcUrl: process.env.SOLANA_RPC || 'https://api.devnet.solana.com'
     }
   },
 
